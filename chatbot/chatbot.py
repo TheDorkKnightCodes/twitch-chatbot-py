@@ -16,14 +16,19 @@ class Bot(commands.Bot):
         print(f'Logged in as | {self.nick}')
 
     async def event_message(self, message):
-        await self.handle_messages(message)
-
+        # Ignore messages from the bot itself
         if message.echo:
             return
+
+        print(f"[TWITCH] {message.author.name}: {message.content}")
 
         # ==========================================
         # Add your message handling below!
         # ==========================================
+
+
+        # End with this line to allow the bot to still handle the commands below
+        await self.handle_commands(message)
 
     # ==========================================
     # Add your commands below!
