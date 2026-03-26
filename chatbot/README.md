@@ -136,11 +136,15 @@ Override `event_message()` to intercept all incoming messages:
 
 ```python
 async def event_message(self, message):
-    # Always process the message (checks for commands)
-    await self.handle_messages(message)
+        # Ignore messages from self
+        if message.echo:
+            return
 
-    # Now you can do custom logic with every message
-    print(f"[{message.channel.name}] {message.author.name}: {message.content}")
+        # Do something with the message e.g. just print it to terminal
+        print(f"[{message.channel.name}] {message.author.name}: {message.content}")
+
+        # Allow other commands defined with the decorator to run
+        await self.handle_commands(message)
 ```
 
 ### Accessing Message Data
@@ -158,12 +162,6 @@ Want some commands to only work for you (the broadcaster)? Check if the sender i
 
 ```python
 async def event_message(self, message):
-    await self.handle_messages(message)
-
-    # Skip messages from bots (including ourselves)
-    if message.echo:
-        return
-
     content = message.content.lower()
     author = message.author.name
 
@@ -173,10 +171,12 @@ async def event_message(self, message):
     # Example: !say command that only works for the broadcaster
     if content.startswith('!say '):
         if author == broadcaster:
-            text = content[5:]  # Remove "!say "
+            text = message.content[5:]  # Remove "!say "
             await message.channel.send(text)
         else:
             await message.channel.send(f"Sorry @{author}, only the broadcaster can use that!")
+
+    await self.handle_commands(message)
 ```
 
 ### How It Works:

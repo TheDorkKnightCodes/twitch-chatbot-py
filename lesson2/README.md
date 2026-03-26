@@ -139,6 +139,7 @@ except ValueError:
 How it works:
 1. `try`: Attempt this code
 2. `except`: If an error occurs, run this instead of crashing
+3. `finally`: Run this code at the end, regardless of whether there was an error or not
 
 Handle multiple error types:
 
