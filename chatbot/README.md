@@ -57,10 +57,11 @@ print(number)
 ### Installing TwitchIO
 
 Today we'll use **TwitchIO**, a library for building Twitch chatbots.
+The starter code was tested with version 2.10.0 of the library so we will be using that specific version.
 
 Install it with pip:
 ```bash
-pip install twitchio
+pip install twitchio==2.10.0
 ```
 
 ---
