@@ -1,6 +1,6 @@
 # Twitch Chatbot Tutorial Stream Code
 
-Code for the "Twitch Chat learns to code a Twitch Chatbot" stream, hosted by The Dork Knight on twitch.tv/dorkknightplays on March 28, 2026.
+Code for the "Twitch Chat learns to code a Twitch Chatbot" stream, hosted by [The Dork Knight on Twitch](https://twitch.tv/dorkknightplays) on March 28, 2026.
 
 Includes some basic lessons for an intro to Python programming, along with the starter code for the chatbot using TwitchIO.
 
